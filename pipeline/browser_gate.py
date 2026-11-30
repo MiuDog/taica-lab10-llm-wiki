@@ -107,6 +107,7 @@ def run_browser_gate(
                         const stage = document.querySelector('.slide-stage');
                         const card = document.querySelector('.slide-card');
                         const body = document.querySelector('.slide-body');
+                        const prov = document.querySelector('.provenance-strip');
                         const sRect = stage ? stage.getBoundingClientRect() : null;
                         return {
                             activeIndex: Number(document.body.dataset.activeSlide || 0),
@@ -118,6 +119,8 @@ def run_browser_gate(
                             cardClientH: card ? card.clientHeight : 0,
                             bodyScrollH: body ? body.scrollHeight : 0,
                             bodyClientH: body ? body.clientHeight : 0,
+                            provScrollW: prov ? prov.scrollWidth : 0,
+                            provClientW: prov ? prov.clientWidth : 0,
                             docOverflowX: document.documentElement.scrollWidth > window.innerWidth + 2,
                             stageHeight: sRect ? Math.round(sRect.height) : 0,
                         };
@@ -128,7 +131,11 @@ def run_browser_gate(
                     or metrics["cardScrollH"] > metrics["cardClientH"] + 2
                     or metrics["bodyScrollH"] > metrics["bodyClientH"] + 2
                 )
-                h_over = metrics["stageScrollW"] > metrics["stageClientW"] + 2 or metrics["docOverflowX"]
+                h_over = (
+                    metrics["stageScrollW"] > metrics["stageClientW"] + 2
+                    or metrics["provScrollW"] > metrics["provClientW"] + 2
+                    or metrics["docOverflowX"]
+                )
                 slide_measurements.append(
                     {
                         "slide": idx,

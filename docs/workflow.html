@@ -59,8 +59,8 @@
         <div>
           <h3>1. 資訊如何取得、整理、檢查與生成？</h3>
           <ol style="padding-left:1.25rem;">
-            <li><strong>取得資料（Discuss + Raw）</strong>：先寫定 <code>discussion/00-discuss-before-generate.md</code>，再收集 6 篇真實一手來源存入唯讀 <code>raw/</code>。</li>
-            <li><strong>整理編譯（Ingest Loop）</strong>：依 <code>SCHEMA.md</code> 逐篇抽取概念，建立或更新 16 篇 <code>wiki/*.md</code>，同步 <code>index.md</code> 與 <code>log.md</code>。</li>
+            <li><strong>取得資料（Discuss + Raw）</strong>：先寫定 <code>discussion/00-discuss-before-generate.md</code>（含三項方案取捨），再收集 6 篇真實一手來源存入唯讀 <code>raw/</code>。</li>
+            <li><strong>整理編譯（Ingest Loop）</strong>：依 <code>SCHEMA.md</code> 與 <code>pipeline/prompts.md</code> 提示模板逐篇抽取概念，建立或更新 16 篇 <code>wiki/*.md</code>，同步 <code>index.md</code> 與 <code>log.md</code>。</li>
             <li><strong>知識健檢（Gate 1: WikiLint）</strong>：自動化腳本驗證 Frontmatter、83 條 <code>[[wikilink]]</code> 零斷鏈、零孤島、索引同步與來源一致。</li>
             <li><strong>大綱前移檢查（Gate 2: OutlineGate）</strong>：先鎖定投影片頁數、先修順序 DAG、單頁字數上限與覆蓋率，才允許寫投影片正文。</li>
             <li><strong>逐頁溯源與實機檢查（Gate 3 &amp; 4）</strong>：每頁獨立比對 Citation Drift、術語先後順序、初學者字數負荷，並用 Playwright 以 <code>1280×720</code> 實機走訪確認零裁切、零 JS 錯。</li>
@@ -113,9 +113,9 @@
         <strong>1. 哪一個節點最常出錯？</strong><br>
         <strong>「草稿生成節點（DraftSlides）」</strong>最常出錯，在 Run #1 (v1) 實測中一次出現了三類典型錯誤：
         <ul style="margin:0.4rem 0 0;">
-          <li><strong>初學者資訊過載與舞台溢出</strong>：第 3 頁塞入過多長段落卡片（超過字數預算），在 <code>1280×720</code> 實機檢測下導致舞台垂直溢出。</li>
-          <li><strong>先修術語順序倒置（Jargon Before Intro）</strong>：第 2 頁尚未解釋 <code>KV-Cache</code> 與 <code>Compaction</code> 的意思就直接丟出英文術語，破壞零基礎體驗。</li>
-          <li><strong>來源引用漂移（Citation Drift）</strong>：第 5 頁只綁定了介紹失效模式的 Wiki 頁（<code>SRC-02</code>、<code>SRC-05</code>），卻在簡報出處誤植未出現在該 Wiki 的 <code>[SRC-04]</code>。</li>
+          <li><strong>初學者資訊過載與舞台溢出</strong>：第 3 頁（<code>slide-3</code>）塞入 790 字與 7 個要點（超過字數預算），在 <code>1280×720</code> 實機檢測下導致舞台垂直溢出（<code>body 542/415</code>）。</li>
+          <li><strong>先修術語順序倒置（Jargon Before Intro）</strong>：第 1～2 頁尚未解釋 <code>LLM Wiki</code>、<code>KV-Cache</code> 與 <code>Compaction</code> 的意思就直接丟出英文術語，破壞零基礎體驗。</li>
+          <li><strong>來源引用漂移（Citation Drift）</strong>：第 4 頁（<code>slide-4</code>）只綁定了介紹失效模式的 Wiki 頁（<code>SRC-02</code>、<code>SRC-05</code>），卻在簡報出處誤植未出現在該 Wiki 的 <code>[SRC-04]</code>。</li>
         </ul>
       </div>
 

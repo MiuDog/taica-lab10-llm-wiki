@@ -16,6 +16,13 @@ immutable: true
 - **發表單位 / 期刊**：Stanford / UC Berkeley / Samaya AI，發表於 *TACL* (arXiv:2307.03172)
 - **原文連結**：https://arxiv.org/abs/2307.03172
 
+## 原文關鍵命題與摘要引述（Original Key Passages）
+> *"We find that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts."*  
+> — Liu et al., Abstract (*Transactions of the Association for Computational Linguistics*, 2024)
+
+- **Core Experimental Tasks**: Multi-document question answering (varying gold document position among distractors) & synthetic key-value retrieval.
+- **U-Shaped Positional Bias**: Strong **primacy** and **recency** effects; accuracy drops below the **closed-book baseline** (no documents provided at all) when key evidence sits in the middle of many distractors.
+
 ## 原始文獻核心論點摘錄（Immutable Source）
 
 1. **問題設定**：

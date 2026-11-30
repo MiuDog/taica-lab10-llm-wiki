@@ -11,7 +11,7 @@
 - **簡短介紹**：  
   在多輪執行的 AI Agent 時代，「Prompt Engineering（如何寫好一句提問）」已經不夠；真正決定 AI 表現的關鍵，是如何管理每次推論當下輸入視窗裡的整個資訊集合（也就是 **Context Engineering**）。  
   本專案依循 Andrej Karpathy 提出的 **LLM Wiki 三層架構**（`raw/` 唯讀來源 → `wiki/` 編譯互連知識頁 → `index.md` / `log.md` / `SCHEMA.md`），並採取「**先討論、後生成**」的方式建構知識庫：
-  1. 先於 [`discussion/00-discuss-before-generate.md`](https://github.com/MiuDog/taica-lab10-llm-wiki/blob/main/discussion/00-discuss-before-generate.md) 定調零基礎受眾、7 大分類、教學先修依賴圖（DAG）與可溯源規則。
+  1. 先於 [`discussion/00-discuss-before-generate.md`](https://github.com/MiuDog/taica-lab10-llm-wiki/blob/main/discussion/00-discuss-before-generate.md) 完成人機方案取捨（例如否決「一文一頁摘要」改採「跨文獻原子概念頁」、否決「架構先行」改採「CPU/書桌生活比喻先行」），定調零基礎受眾、7 大分類、教學先修依賴圖（DAG）與可溯源規則。
   2. 實際 **Ingest 6 篇權威原始文獻**（高於至少 5 篇要求），涵蓋學術研究與業界工程實戰：
      - `[SRC-01]` Nelson F. Liu et al. (Stanford / UC Berkeley, TACL), *Lost in the Middle: How Language Models Use Long Contexts*
      - `[SRC-02]` Drew Breunig, *How Long Contexts Fail & How to Fix Your Context* (2025-06)
@@ -60,8 +60,8 @@ flowchart TD
 ```
 
 ### 1. 資訊如何取得、整理、檢查與生成？
-1. **取得與先討論**：透過 `discussion/` 確定目標為零基礎初學者，蒐集 6 篇唯讀文獻存入 `raw/`。
-2. **整理編譯**：依 `SCHEMA.md` 將原始資料打散重組為 16 篇概念頁（含白話一句話與行內 `[SRC-XX]`），更新 `index.md` 與 `log.md`。
+1. **取得與先討論**：透過 `discussion/` 完成方案取捨並確定目標為零基礎初學者，蒐集 6 篇唯讀文獻（含英文原文關鍵引述與核心論點）存入 `raw/`。
+2. **整理編譯（AI Ingest）**：依 `SCHEMA.md` 與 [`pipeline/prompts.md`](https://github.com/MiuDog/taica-lab10-llm-wiki/blob/main/pipeline/prompts.md) 標準提示模板，將原始資料打散重組為 16 篇概念頁（含白話一句話與行內 `[SRC-XX]`），更新 `index.md` 與 `log.md`。
 3. **檢查機制**：
    - `Gate 1 (WikiLintGate)` 檢查知識庫自身健康度。
    - `Gate 2 (OutlineGate)` 在寫作前就先鎖定「先修概念 DAG（必須先教 CPU/RAM 比喻才能教中間迷失與失效模式，先教失效才能教 WSCI 策略）」與單頁字數上限。
@@ -88,11 +88,11 @@ flowchart TD
 
 - **Run #1 (v1) 實際抓到的缺陷紀錄**（[`logs/run-01-v1-audit.md`](https://github.com/MiuDog/taica-lab10-llm-wiki/blob/main/logs/run-01-v1-audit.md)）：
   1. `G3-JARGON-ORDER` (`slide-1`, `slide-2`)：初學者還沒學過定義前，第 1～2 頁就提前出現未解釋術語 `LLM Wiki`、`Compaction`、`KV-Cache`。
-  2. `G3-BEGINNER-DENSITY` (`slide-3`)：單頁硬塞 765 字與 7 個要點，超過 420 字 / 5 要點負荷上限。
+  2. `G3-BEGINNER-DENSITY` (`slide-3`)：單頁硬塞 790 字與 7 個要點，超過 420 字 / 5 要點負荷上限。
   3. `G3-SOURCE-CONSISTENCY` (`slide-4`)：發生 **Citation Drift**（標註了 `[SRC-04]`，但該頁引用的 `context-failure-modes` 只含 `SRC-02` 與 `SRC-05`）。
-  4. `B4-SLIDES-1280X720` (`S3`)：Playwright 實機在 `1280×720` 偵測到第 3 頁 `.slide-body` 垂直溢出（`body 469px > client 413px`）。
+  4. `B4-SLIDES-1280X720` (`S3`)：Playwright 實機在 `1280×720` 偵測到第 3 頁 `.slide-body` 垂直溢出（`body 542px > client 415px`）。
 - **Run #2 (v2) 驗證通過紀錄**（[`logs/run-02-v2-audit.md`](https://github.com/MiuDog/taica-lab10-llm-wiki/blob/main/logs/run-02-v2-audit.md)）：
-  - 經重構為 14 頁定稿並通過全數 4 道關卡；Playwright 實測 `1280×720` 全 14 頁皆 `body 413/413` 零溢出、互動元件（書桌模擬器、U 型曲線、失效診斷卡、3 題小測驗、Wiki 溯源抽屜、Knowledge Graph）與 `390×844` 行動端 RWD 全數正常，0 Console/JS Errors。
+  - 經重構為 14 頁定稿並通過全數 4 道關卡；Playwright 實測 `1280×720` 全 14 頁皆 `body 415/415`（含底部溯源列）零溢出、互動元件（書桌模擬器、U 型曲線、失效診斷卡、3 題小測驗、Wiki 溯源抽屜、Knowledge Graph）與 `390×844` 行動端 RWD 全數正常，0 Console/JS Errors。
 
 ---
 

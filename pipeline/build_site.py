@@ -127,6 +127,12 @@ def build_site_data(slides_path: Path, root_dir: Path = ROOT_DIR) -> dict[str, A
             "Layer 3：建庫前針對受眾、分類與 DAG 的討論決策",
         ),
         ("gov-schema", "SCHEMA.md — 治理規格", root_dir / "SCHEMA.md", "Layer 3：LLM Wiki 操作規範與檢查協議"),
+        (
+            "gov-prompts",
+            "prompts.md — AI 生成與查詢提示模板",
+            root_dir / "pipeline" / "prompts.md",
+            "Layer 3：驅動 AI 執行 Ingest、Outline 與逐頁 Select 生成之標準提示模板",
+        ),
         ("gov-log", "log.md — 操作審計日誌", root_dir / "log.md", "Layer 2 控制中心：追加式 Ingest / Lint / Gen 紀錄"),
     ]
     for doc_id, title, path, summary in gov_specs:
@@ -221,11 +227,12 @@ def build_site_data(slides_path: Path, root_dir: Path = ROOT_DIR) -> dict[str, A
 
     for idx, sl in enumerate(slides, start=1):
         sl_node_id = f"slide-{idx}"
+        short_lbl = sl.get("short_title") or sl["title"]
         nodes.append(
             {
                 "id": sl_node_id,
-                "label": f"S{idx}: {sl['title']}",
-                "full_title": sl.get("subtitle", sl["title"]),
+                "label": f"S{idx}: {short_lbl}",
+                "full_title": sl["title"],
                 "layer": "slide",
                 "category": f"unit-{sl.get('unit_num', 1)}",
                 "slide_index": idx,

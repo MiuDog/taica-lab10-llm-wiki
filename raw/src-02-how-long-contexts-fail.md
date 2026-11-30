@@ -15,6 +15,14 @@ immutable: true
 - **發表日期**：2025-06-22（失效模式）、2025-06-26（修正方法）
 - **原文連結**：https://www.dbreunig.com/2025/06/22/how-long-contexts-fail.html
 
+## 原文關鍵命題與術語對照（Original Taxonomy）
+- **Four Long-Context Failure Modes** (*How Long Contexts Fail*, 2025-06-22):
+  1. **Context Poisoning**: *"When a hallucination makes it into the context"* and is repeatedly referenced as ground truth.
+  2. **Context Distraction**: *"When the context overwhelms the training"*, causing the model to over-attend to repetitive history instead of instructions.
+  3. **Context Confusion**: *"When superfluous information in the context is used by the model to generate a low-quality response"* (especially excess MCP / tool definitions).
+  4. **Context Clash**: *"When you accrue new information and tools in your context that conflicts with other information in the prompt."*
+- **Mitigation Toolkit** (*How to Fix Your Context*, 2025-06-26): `RAG`, `Tool Loadouts`, `Context Quarantine`, `Context Pruning`, `Context Summarization`, `Context Offloading`.
+
 ## 原始文獻核心論點摘錄（Immutable Source）
 
 ### 一、破除迷思：更大的 Context Window 不等於問題消失

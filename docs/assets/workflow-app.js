@@ -126,7 +126,7 @@
         ${arrow(610, 248, 680, 248)}
         ${box("gate4", 680, 215, 250, 66, "Gate 4: BrowserGate 實機測試", "v1 實測抓出第 3 頁垂直溢出", "#ffe4e6", "#be123c")}
         <path d="M 805 281 C 805 345, 165 345, 165 283" fill="none" stroke="#be123c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowhead)"/>
-        <text x="485" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">Run #1 實測結果：FAIL（4 項缺陷 → 需大幅返工重排）</text>
+        <text x="485" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">Run #1 實測結果：FAIL（共 6 項問題 → 需大幅返工重排）</text>
       `;
     } else {
       loopB = `

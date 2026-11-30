@@ -14,6 +14,15 @@ immutable: true
 - **發表日期**：2026-04-04
 - **原文連結**：https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 
+## 原文架構藍圖（Original Architecture Outline）
+- **Core Thesis**: Instead of relying solely on ad-hoc vector chunk retrieval (RAG) that re-derives answers from scratch on every query, use an LLM to incrementally **compile and maintain a persistent, interlinked Markdown Wiki** as sources are ingested.
+- **Directory & Control Files**:
+  - `raw/` — Immutable collection of source documents curated by the user.
+  - `wiki/` — LLM-maintained directory of concept, entity, synthesis, and comparison pages connected via Markdown links / wikilinks.
+  - `index.md` — Content catalog with one-line summaries so the LLM can scan the index first and select only relevant pages.
+  - `log.md` — Chronological append-only record of `ingest`, `query`, and `lint` operations.
+  - `CLAUDE.md` / `AGENTS.md` (Schema) — Governance conventions defining how the LLM maintains the wiki.
+
 ## 原始文獻核心論點摘錄（Immutable Source）
 
 ### 一、從傳統 RAG 切塊轉向「持續編譯的 LLM Wiki」

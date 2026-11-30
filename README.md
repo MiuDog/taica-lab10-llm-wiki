@@ -31,6 +31,7 @@ taica_lab10/
 │   ├── outline-v2.json                 # Run #2 經 OutlineGate 鎖定之 14 頁教學大綱
 │   └── slides-v2.json                  # Run #2 最終定稿 14 頁互動教學簡報資料
 ├── pipeline/
+│   ├── prompts.md                      # AI 編譯、大綱與逐頁 Select 生成提示詞模板
 │   ├── wiki_lint.py                    # Gate 1: WikiLintGate（斷鏈/孤島/同步/來源）
 │   ├── outline_gate.py                 # Gate 2: OutlineGate（前置 DAG/字數預算/覆蓋率）
 │   ├── slide_gate.py                   # Gate 3: SlideGate（Citation Drift/術語順序/密度）

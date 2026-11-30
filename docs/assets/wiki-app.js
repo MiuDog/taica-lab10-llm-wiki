@@ -142,14 +142,14 @@
         pos[n.id] = { x, y: topPad + i * step, node: n };
       });
     }
-    assignColumn(rawNodes, 110, 75, 75);
-    assignColumn(wikiNodes, 435, 42, 42);
-    assignColumn(slideNodes, 760, 48, 48);
+    assignColumn(rawNodes, 95, 75, 75);
+    assignColumn(wikiNodes, 395, 42, 42);
+    assignColumn(slideNodes, 710, 48, 48);
 
     const headers = `
-      <text x="110" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Layer 1: Raw 來源 (${rawNodes.length})</text>
-      <text x="435" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Layer 2: 編譯 Wiki (${wikiNodes.length})</text>
-      <text x="760" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">教學簡報投影片 (${slideNodes.length})</text>
+      <text x="95" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Layer 1: Raw 來源 (${rawNodes.length})</text>
+      <text x="395" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Layer 2: 編譯 Wiki (${wikiNodes.length})</text>
+      <text x="710" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">教學簡報投影片 (${slideNodes.length})</text>
     `;
 
     const edgeSvg = edges
@@ -180,7 +180,7 @@
           n.layer === "raw" ? "#dbeafe" : n.layer === "wiki" ? "#ccfbf1" : "#fef3c7";
         const stroke =
           n.layer === "raw" ? "#1d4ed8" : n.layer === "wiki" ? "#0f766e" : "#b45309";
-        const maxLen = n.layer === "slide" ? 14 : 18;
+        const maxLen = n.layer === "slide" ? 20 : 20;
         const shortLabel = n.label.length > maxLen ? n.label.slice(0, maxLen) + "…" : n.label;
         const anchor = n.layer === "raw" ? "end" : n.layer === "slide" ? "start" : "start";
         const tx = n.layer === "raw" ? p.x - 12 : p.x + 12;

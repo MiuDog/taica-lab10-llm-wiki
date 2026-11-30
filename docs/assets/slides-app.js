@@ -371,15 +371,17 @@
               ${subset
                 .map((s, idx) => {
                   const realIdx = offset + idx;
-                  const shortTitle = s.title.length > 14 ? s.title.slice(0, 13) + "…" : s.title;
+                  const baseTitle = s.short_title || s.title;
+                  const shortTitle = baseTitle.length > 18 ? baseTitle.slice(0, 17) + "…" : baseTitle;
+                  const compactSrc = (s.source_refs || []).map((r) => r.replace("SRC-", "#")).join(" ");
                   return `
                     <tr>
-                      <td><button class="sim-btn" data-jump-slide="${realIdx}" style="padding:1px 6px;font-size:0.7rem;">S${realIdx + 1}</button></td>
-                      <td title="${esc(s.title)}"><strong>${esc(shortTitle)}</strong></td>
+                      <td><button class="sim-btn" data-jump-slide="${realIdx}" style="padding:1px 6px;font-size:0.68rem;">S${realIdx + 1}</button></td>
+                      <td class="matrix-col-topic" title="${esc(s.title)}"><strong>${esc(shortTitle)}</strong></td>
                       <td>${(s.wiki_refs || [])
-                        .map((w) => `<button class="provenance-pill" data-wiki-open="${esc(w)}" style="padding:1px 5px;font-size:0.68rem;margin:1px;">${esc(w)}</button>`)
+                        .map((w) => `<button class="provenance-pill" data-wiki-open="${esc(w)}" style="padding:1px 5px;font-size:0.66rem;margin:1px;">${esc(w)}</button>`)
                         .join(" ")}</td>
-                      <td style="font-family:var(--font-mono);font-size:0.68rem;">${esc((s.source_refs || []).join(", "))}</td>
+                      <td class="matrix-col-src" title="${esc((s.source_refs || []).join(", "))}">${esc(compactSrc)}</td>
                     </tr>`;
                 })
                 .join("")}
@@ -427,7 +429,7 @@
           `<button class="provenance-pill provenance-src" data-wiki-open="raw-${esc(src.toLowerCase())}" title="開啟原始文獻">[${esc(src)}]</button>`
       )
       .join("");
-    elProvenance.innerHTML = `<span class="provenance-label">本頁知識溯源（點擊驗證）：</span>${wikiPills}${srcPills}`;
+    elProvenance.innerHTML = `<span class="provenance-label">本頁溯源（點擊驗證）：</span>${wikiPills}${srcPills}`;
   }
 
   function render() {

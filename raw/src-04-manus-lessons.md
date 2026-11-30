@@ -15,6 +15,13 @@ immutable: true
 - **發表日期**：2025-07-18
 - **原文連結**：https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
 
+## 原文五大核心標題與準則（Original Principles）
+1. **Design Around the KV-Cache**: *"The KV-cache hit rate is the single most important metric for a production-stage AI agent."* Keep prompt prefixes stable and make context strictly **append-only**.
+2. **Mask, Don't Remove**: Dynamically adding or removing tool definitions mid-loop invalidates the KV-cache and confuses the model; use state-aware **response / logit masking** during decoding instead.
+3. **Use the File System as Context**: Treat the local sandbox file system as unlimited, persistent, externalizable memory — drop large observations to disk and keep reversible file paths in context.
+4. **Manipulate Attention Through Recitation**: Continuously rewrite and update `todo.md` at the end of the context to recite global objectives into the model's recent attention span.
+5. **Keep the Wrong Stuff In**: Leave failed actions and stack traces in context so the model updates its prior and avoids repeating failed attempts.
+
 ## 原始文獻核心論點摘錄（Immutable Source）
 
 Manus 在實際打造商用汎用 AI Agent 的過程中走過多次重構（Stochastic Gradient Descent on Architecture），總結出以下反直覺但極關鍵的實戰經驗：

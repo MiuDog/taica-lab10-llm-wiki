@@ -14,6 +14,15 @@ immutable: true
 - **發表日期**：2025-09-29
 - **原文連結**：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 
+## 原文關鍵定義與原則（Original Guiding Principle）
+> *"Good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome."*  
+> — Anthropic Applied AI Engineering Team (2025-09-29)
+
+- **Key Concepts Introduced**:
+  - **Context Rot & Finite Attention Budget**: Because transformer self-attention scales pairwise across $n^2$ token relationships, recall and reasoning degrade as uncurated tokens accumulate.
+  - **The Right Altitude for System Prompts**: Balancing between brittle hardcoded `if-else` micromanagement (too low) and vague high-level platitudes (too high).
+  - **Long-Horizon Agent Patterns**: `Just-in-time context retrieval`, `Compaction`, `Structured note-taking`, and `Sub-agent architectures` (condensing tens of thousands of exploration tokens into 1,000–2,000 token clean summaries).
+
 ## 原始文獻核心論點摘錄（Immutable Source）
 
 ### 一、從 Prompt Engineering 演進到 Context Engineering

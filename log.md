@@ -50,7 +50,7 @@
 - 未經大綱檢查直接生成 `data/slides-v1.json` 並執行 `python pipeline/run_pipeline.py --mode v1`。
 - 實測抓出 6 項缺陷（`SlideGate` 5 項 + `BrowserGate` 1 項）：
   - `slide-1`、`slide-2` 過早出現尚未定義之術語（`LLM Wiki`, `Compaction`, `KV-Cache`）。
-  - `slide-3` 密度高達 765 字 / 7 要點，於 `1280×720` 實機檢測發生 `body 469/413` 垂直溢出。
+  - `slide-3` 密度高達 790 字 / 7 要點，於 `1280×720` 實機檢測發生 `body 542/415` 垂直溢出。
   - `slide-4` 發生 Citation Drift（誤標未出現在所引 Wiki 的 `[SRC-04]`）。
 
 ## [2026-11-23] refactor | 流程圖重構為 v2 前移檢查狀態圖（Shift-Left）
@@ -64,5 +64,10 @@
   - `Gate 1 (WikiLintGate)`: PASS（6 Raw / 16 Wiki / 83 條 `[[wikilink]]` 0 斷鏈 0 孤島）
   - `Gate 2 (OutlineGate)`: PASS（14 頁大綱 DAG 先修順序與 100% 覆蓋率達標）
   - `Gate 3 (SlideGate)`: PASS（0 Citation Drift、術語先解釋後登場、單頁密度受控）
-  - `Gate 4 (BrowserVisualGate)`: PASS（`1280×720` 全 14 頁 `body 413/413` 零溢出、互動元件與 Wiki 溯源抽屜、Knowledge Graph 與 `390×844` RWD 皆正常、0 JS Errors）
+  - `Gate 4 (BrowserVisualGate)`: PASS（`1280×720` 全 14 頁 `body 415/415` 零溢出、互動元件與 Wiki 溯源抽屜、Knowledge Graph 與 `390×844` RWD 皆正常、0 JS Errors）
+
+## [2026-11-30] polish | 繳交前全面校對、原文引述補充與溯源列視覺強化
+- 為 `raw/src-01`～`src-06` 補齊英文原文關鍵命題與引述（Original Key Passages），並於 `discussion/00-discuss-before-generate.md` 補充三項「Before vs After」人機方案取捨紀錄。
+- 新增 `pipeline/prompts.md` 公開驅動 AI 執行 `Ingest`、`Outline` 與逐頁 `DraftSlide` 之 XML 提示詞模板，納入互動 Wiki 治理文件區。
+- 優化第 14 頁雙欄溯源矩陣可讀性與底部溯源列彈性排版，並於 `BrowserGate` 新增 `.provenance-strip` 水平裁切檢查，重跑 v1 與 v2 雙輪驗證確認數據 100% 對齊。
 

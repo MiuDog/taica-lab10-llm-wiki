@@ -14,6 +14,14 @@ immutable: true
 - **發表日期**：2025-07-02
 - **原文連結**：https://blog.langchain.com/context-engineering-for-agents/
 
+## 原文關鍵命題與框架（Original Framework）
+- **OS Mental Model (citing Andrej Karpathy)**: LLMs act as a new kind of operating system — the **LLM is like the CPU** and its **context window is like the RAM** (working memory). Context engineering is *"the delicate art and science of filling the context window with just the right information for the next step."*
+- **Four Buckets of Context Engineering (`WSCI`)**:
+  1. **Write Context**: Saving information outside the context window (scratchpads, long-term memories, files) to help an agent perform a task.
+  2. **Select Context**: Pulling relevant memories, tools, or knowledge into the context window just in time.
+  3. **Compress Context**: Retaining only the tokens required to perform a task via summarization or trimming.
+  4. **Isolate Context**: Splitting context across multi-agent sub-agents, sandboxed environments, or structured state objects.
+
 ## 原始文獻核心論點摘錄（Immutable Source）
 
 ### 一、核心心智模型：LLM 是 CPU，Context Window 是 RAM
