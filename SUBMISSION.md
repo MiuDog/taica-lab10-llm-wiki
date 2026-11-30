@@ -42,6 +42,8 @@
 
 本專案將整個生成流程設計為 **Loop A（知識編譯迴圈）** 與 **Loop B（教學簡報前移檢查狀態圖）** 兩個串接迴圈：
 
+![LLM Wiki to HTML Slides Shift-Left Verification Graph](https://miudog.github.io/taica-lab10-llm-wiki/assets/loop-graph.jpg)
+
 ```mermaid
 flowchart TD
   D["先討論定案 discussion/00-discuss-before-generate.md"] --> IN["Loop A: Ingest 編譯迴圈\n(逐篇處理 SRC-01 ~ SRC-06 -> 16 篇 wiki/)"]
